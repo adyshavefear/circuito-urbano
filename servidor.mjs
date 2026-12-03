@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const arquivos = new Map([
   ['/', ['index.html', 'text/html']],
+  ['/assets/cidade.webp', ['assets/cidade.webp', 'image/webp']],
   ['/style.css', ['style.css', 'text/css']],
   ['/src/interface.js', ['src/interface.js', 'text/javascript']],
   ['/src/jogo.js', ['src/jogo.js', 'text/javascript']],
@@ -18,7 +19,7 @@ createServer(async (requisicao, resposta) => {
   try {
     const [arquivo, mime] = recurso;
     const conteudo = await readFile(new URL(arquivo, import.meta.url));
-    resposta.writeHead(200, { 'Content-Type': mime + '; charset=utf-8' }).end(conteudo);
+    resposta.writeHead(200, { 'Content-Type': mime.startsWith('text/') ? mime + '; charset=utf-8' : mime }).end(conteudo);
   } catch {
     resposta.writeHead(500).end('Erro ao ler o recurso.');
   }

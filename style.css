@@ -1,11 +1,11 @@
 :root {
   color-scheme: light;
-  --papel: #f6eedb;
-  --marfim: #fff9eb;
-  --tinta: #18382d;
+  --papel: #f2d9a4;
+  --marfim: #fff4d7;
+  --tinta: #142f32;
   --suave: #505d4e;
   --linha: #b9ad8a;
-  --verde: #214b3b;
+  --verde: #075c59;
   --lima: #e1ea91;
   --laranja: #a74427;
   --titulo: Georgia, "Times New Roman", serif;
@@ -58,12 +58,12 @@ main { max-width: 1490px; margin: auto; padding: clamp(12px, 3.5vw, 46px); }
   margin: auto;
 }
 
-.entrada > div { padding: 20px 0 20px clamp(14px, 2vw, 30px); border-left: 6px solid var(--laranja); }
+
 h1, h2, p { margin: 0 0 .7rem; }
 h1 { max-width: 12ch; font: bold clamp(43px, 7vw, 94px)/.97 var(--titulo); letter-spacing: -.066em; }
 h2 { font: bold 1.4rem/1.08 var(--titulo); overflow-wrap: anywhere; }
 p, small { color: var(--suave); }
-.entrada > div > p:last-child { max-width: 42ch; margin: 1.4rem 0 0; }
+.capa > p:last-child { max-width: 42ch; margin: 1.4rem 0 0; }
 .rotulo { color: var(--laranja); font: 750 .72rem/1.35 ui-monospace, monospace; letter-spacing: .13em; text-transform: uppercase; }
 
 .painel { min-width: 0; padding: 16px; background: var(--marfim); border: 1px solid var(--linha); box-shadow: 3px 3px 0 #b9ad8a5e; }
@@ -127,11 +127,7 @@ aside { min-width: 0; display: grid; gap: 12px; }
   padding: 12px;
   text-align: center;
   background:
-    linear-gradient(150deg, transparent 0 55%, #277b74 55% 62%, transparent 62%),
-    linear-gradient(30deg, transparent 0 68%, #c8bd9060 68% 70%, transparent 70%),
-    repeating-linear-gradient(0deg, transparent 0 34px, #d6cb9b37 34px 36px),
-    repeating-linear-gradient(90deg, transparent 0 48px, #d6cb9b37 48px 51px),
-    #345843;
+    url('assets/cidade.webp') 54% center / cover #345843;
   box-shadow: inset 0 0 0 1px #d6cb9b86;
 }
 
@@ -164,7 +160,7 @@ th { color: var(--tinta); background: #eee5c9; }
 @media (max-width: 850px) {
   .mesa, .entrada { grid-template-columns: minmax(0, 1fr); }
   .entrada { min-height: 0; gap: 22px; }
-  .entrada > div { margin-top: 10px; }
+
 }
 
 @media (max-width: 480px) {
@@ -175,4 +171,112 @@ th { color: var(--tinta); background: #eee5c9; }
   .casa { padding: 3px; border-top-width: 4px; font-size: .67rem; }
   .centro { padding: 7px; }
   .peao { padding-inline: 2px; font-size: .61rem; }
+}
+
+/* Capa ilustrada e peças do tabuleiro */
+.entrada {
+  max-width: 1280px;
+  min-height: 0;
+  gap: 0;
+  align-items: stretch;
+  border: 2px solid var(--tinta);
+  box-shadow: 8px 8px 0 #142f32;
+}
+
+.capa {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  min-height: clamp(450px, 48vw, 650px);
+  padding: clamp(20px, 4vw, 54px);
+  color: var(--marfim);
+  background: linear-gradient(0deg, #0c2629 0%, #0c2629ee 12%, #0c262980 39%, transparent 68%),
+    url('assets/cidade.webp') 52% center / cover #164141;
+}
+
+.capa h1 {
+  max-width: 8ch;
+  margin: 0;
+  color: #ffde88;
+  font-size: clamp(3rem, 7.8vw, 7rem);
+  letter-spacing: -.074em;
+  text-shadow: 2px 3px #142f32;
+}
+
+.capa .rotulo { color: #ffde88; }
+.capa > p:last-child { margin-top: .9rem; color: var(--marfim); }
+#inicio {
+  align-content: center;
+  border: 0;
+  border-left: 5px solid #d36a35;
+  box-shadow: none;
+  padding: clamp(20px, 4vw, 50px);
+}
+
+#inicio h2 { border-bottom: 2px dashed #9b7150; }
+#inicio button { background: #aa3e21; border-color: #682a1b; }
+#inicio button:hover { background: #832c19; }
+
+#tabuleiro {
+  padding: 5px;
+  background: #152c30;
+  border: 5px solid #152c30;
+  box-shadow: 5px 6px 0 #895d3c80;
+}
+
+.casa {
+  border-top: 0;
+  background: var(--marfim);
+}
+
+.casa > small:first-child {
+  margin: -5px -6px 4px;
+  padding: 4px 5px;
+  color: #142f32;
+  background: var(--cor, #c1ccab);
+  border-bottom: 1px solid #142f3250;
+}
+
+.casa:is(:nth-of-type(1), :nth-of-type(6), :nth-of-type(11), :nth-of-type(16)) {
+  background-color: #f9dc98;
+}
+
+.casa.atual {
+  outline: 3px solid #9b331c;
+  outline-offset: -3px;
+  background: #fff2bd;
+}
+
+.centro {
+  align-content: end;
+  justify-items: start;
+  text-align: left;
+  padding: clamp(8px, 2vw, 25px);
+  background-color: #164141;
+}
+
+.centro strong {
+  font-size: clamp(1.55rem, 4.4vw, 4rem);
+  color: #ffde88;
+  background: #142f32;
+  border: 2px solid #f4c85e;
+  box-shadow: 3px 3px 0 #142f32;
+}
+
+.centro p {
+  background: #f4c85e;
+  margin: 4px 0 0;
+}
+
+@media (max-width: 850px) {
+  .capa { min-height: clamp(300px, 63vw, 500px); }
+  #inicio { border-left: 0; border-top: 5px solid #d36a35; }
+}
+
+@media (max-width: 480px) {
+  .entrada { box-shadow: 4px 4px 0 #142f32; }
+  .capa { background-position: 62% center; }
+  #tabuleiro { padding: 2px; border-width: 3px; }
+  .casa { border-top: 0; }
+  .casa > small:first-child { margin: -3px -3px 3px; padding: 3px 2px; }
 }
