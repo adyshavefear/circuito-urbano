@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 
 const arquivos = new Map([
   ['/', ['index.html', 'text/html']],
-  ['/assets/cidade.webp', ['assets/cidade.webp', 'image/webp']],
+  ['/assets/toquio.webp', ['assets/toquio.webp', 'image/webp']],
   ['/style.css', ['style.css', 'text/css']],
   ['/src/interface.js', ['src/interface.js', 'text/javascript']],
   ['/src/jogo.js', ['src/jogo.js', 'text/javascript']],

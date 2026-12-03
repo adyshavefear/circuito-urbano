@@ -2,10 +2,10 @@ import { Jogo } from './jogo.js';
 import { Propriedade } from './tabuleiro.js';
 
 const $ = id => document.getElementById(id);
-const cores = ['#d4ed82', '#ffd093', '#93dfe3', '#efb6dd', '#b8baff', '#ffc1b2'];
+const cores = ['#ff6679', '#f7e9ec', '#ff9daa', '#c8b2bf', '#ed7e90', '#d997a5'];
 const categorias = {
-  Terreno: '#84cbb5', Comércio: '#ffd08a', Bairro: '#b8baff', Empresa: '#8dbce8',
-  Evento: '#e7adcf', Imposto: '#f1aa93', Prisão: '#f39c98', Início: '#d4ed82'
+  Terreno: '#60323c', Comércio: '#9d263e', Bairro: '#65324b', Empresa: '#4d363f',
+  Evento: '#a91834', Imposto: '#773144', Prisão: '#7d1229', Início: '#b3112d'
 };
 const numero = new Intl.NumberFormat('pt-BR');
 let jogo;
@@ -61,7 +61,7 @@ function renderizarTabuleiro() {
     const tile = elemento('article', undefined, casa === jogo.casaAtual ? 'casa atual' : 'casa');
     const [linha, coluna] = coordenadas(indice);
     tile.style.gridArea = linha + '/' + coluna;
-    tile.style.setProperty('--cor', categorias[casa.tipo] ?? '#a2aca5');
+    tile.style.setProperty('--cor', categorias[casa.tipo] ?? '#51474f');
     tile.append(elemento('small', indice + ' · ' + casa.tipo), elemento('strong', casa.nome));
     if (casa instanceof Propriedade) {
       tile.append(elemento('small', (casa.dono ? casa.dono.nome : 'À venda') + ' · ' + casa.preco));
