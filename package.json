@@ -1,0 +1,12 @@
+{
+  "name": "circuito-urbano",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.mjs",
+    "test": "node --test",
+    "demo": "node docs/demo.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
